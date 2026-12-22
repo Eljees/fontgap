@@ -132,7 +132,7 @@ fn says_where() {
     assert!(said.starts_with("a.ttf cannot show 2 characters of "), "{said}");
     assert!(said.contains("ş  U+015F  latin small letter s with cedilla"), "{said}");
     assert!(said.contains("tr.po:2  start  Oyuna başla ve kazan ba..."), "{said}");
-    assert!(said.contains("ok       ") && said.contains("  2 no "), "{said}");
+    assert!(said.contains("ok       ") && said.contains(" 2 missing "), "{said}");
 }
 
 #[test]

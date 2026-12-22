@@ -196,7 +196,7 @@ fn run() -> Result<bool, String> {
                 let n = gone.chars().count();
                 let first: String = gone.chars().take(30).collect();
                 let end = if n > 30 { " ..." } else { "" };
-                say(if n == 0 { format!("  {}  {}", paint("32", "ok     "), path.display()) } else { format!("  {}  {}  {first}{end}", paint("31", &format!("{n:>3} no ")), path.display()) })?;
+                say(if n == 0 { format!("  {}  {}", paint("32", "ok        "), path.display()) } else { format!("  {}  {}  {first}{end}", paint("31", &format!("{n:>2} missing")), path.display()) })?;
             }
         }
     }
