@@ -1,0 +1,21 @@
+[package]
+name = "tofuproof"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+license = "MIT"
+description = "Finds the characters in your translations and subtitles that your font cannot show, before your players see boxes"
+repository = "https://github.com/z00mggwp/tofuproof"
+keywords = ["font", "localization", "gamedev", "subtitles", "unicode"]
+categories = ["command-line-utilities", "internationalization", "game-development"]
+
+[dependencies]
+csv = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+ttf-parser = "0.25"
+unicode-normalization = "0.1"
+unicode_names2 = "1"
+
+[profile.release]
+strip = true
+lto = true
