@@ -1,11 +1,11 @@
 [package]
-name = "tofuproof"
+name = "fontgap"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.74"
 license = "MIT"
 description = "Finds the characters in your translations and subtitles that your font cannot show, before your players see boxes"
-repository = "https://github.com/z00mggwp/tofuproof"
+repository = "https://github.com/z00mggwp/fontgap"
 keywords = ["font", "localization", "gamedev", "subtitles", "unicode"]
 categories = ["command-line-utilities", "internationalization", "game-development"]
 

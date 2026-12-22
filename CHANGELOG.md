@@ -2,4 +2,7 @@
 
 ## 0.1.0
 
-- First version
+- Finds the characters that a font, or a chain of fallback fonts, cannot show, with the text and the place
+- Reads translation files of games and apps, and subtitles
+- Reports letters that the font has but that are empty
+- `--upper` for texts in capitals, `--chars` for font atlases

@@ -11,9 +11,9 @@ mod text;
 use font::{Font, Has};
 
 const HELP: &str = "\
-tofuproof finds the characters that your font cannot show.
+fontgap finds the characters that your font cannot show.
 
-  tofuproof --font Game.ttf locales/
+  fontgap --font Game.ttf locales/
 
   --font FILE     the font. Give it again for each fallback font
   --upper         also check the capitals, for buttons that are written in CAPITALS
@@ -83,7 +83,7 @@ fn run() -> Result<bool, String> {
                 return Ok(true);
             }
             "-V" | "--version" => {
-                println!("tofuproof {}", env!("CARGO_PKG_VERSION"));
+                println!("fontgap {}", env!("CARGO_PKG_VERSION"));
                 return Ok(true);
             }
             "-f" | "--font" => {

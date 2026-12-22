@@ -20,7 +20,7 @@ jobs:
       - run: cargo test
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo build --release --target ${{ matrix.target }}
-      - run: mkdir -p out && cp target/${{ matrix.target }}/release/tofuproof* out/ && rm -f out/*.d out/*.pdb && cp LICENSE README.md out/ && cd out && ls -la && python -m zipfile -c ../tofuproof-${{ matrix.name }}.zip *
+      - run: mkdir -p out && cp target/${{ matrix.target }}/release/fontgap* out/ && rm -f out/*.d out/*.pdb && cp LICENSE README.md out/ && cd out && ls -la && python -m zipfile -c ../fontgap-${{ matrix.name }}.zip *
       - if: matrix.name == 'linux'
         name: With a real font
         run: |
@@ -28,9 +28,9 @@ jobs:
           printf '{"title": "Space Journey", "start": "Start", "score": "High score → %%d"}' > demo/en.json
           fc-list | sort | head -40
           F=$(fc-list : file | grep -iE "DejaVuSans.ttf|LiberationSans-Regular.ttf|Lato-Regular.ttf" | head -1 | cut -d: -f1); echo "$F"
-          ./out/tofuproof --font "$F" demo || true
+          ./out/fontgap --font "$F" demo || true
       - uses: actions/upload-artifact@v4
-        with: { name: "zip-${{ matrix.name }}", path: "tofuproof-*.zip" }
+        with: { name: "zip-${{ matrix.name }}", path: "fontgap-*.zip" }
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: test

@@ -83,14 +83,17 @@ impl Dir {
 
     /// (exit code, what it said)
     fn run(&self, args: &[&str]) -> (i32, String) {
-        let o = Command::new(env!("CARGO_BIN_EXE_tofuproof")).args(args).current_dir(&self.0).output().unwrap();
+        let o = Command::new(env!("CARGO_BIN_EXE_fontgap")).args(args).current_dir(&self.0).output().unwrap();
         (o.status.code().unwrap(), String::from_utf8(o.stdout).unwrap() + &String::from_utf8(o.stderr).unwrap())
     }
 
     /// The missing characters
     fn missing(&self, args: &[&str]) -> String {
         let (_, said) = self.run(&[&["--font", "a.ttf"], args].concat());
-        said.lines().filter(|l| l.contains("  U+")).map(|l| l.trim().chars().next().unwrap()).collect()
+        said.lines()
+            .filter_map(|l| l.split("  U+").nth(1))
+            .map(|l| char::from_u32(u32::from_str_radix(l.split(' ').next().unwrap(), 16).unwrap()).unwrap())
+            .collect()
     }
 }
 
@@ -128,7 +131,7 @@ fn says_where() {
     assert_eq!(code, 1);
     assert!(said.starts_with("a.ttf cannot show 2 characters of "), "{said}");
     assert!(said.contains("ş  U+015F  latin small letter s with cedilla"), "{said}");
-    assert!(said.contains("tr.po:2  start  Oyuna başla ve kazan..."), "{said}");
+    assert!(said.contains("tr.po:2  start  Oyuna başla ve kazan ba..."), "{said}");
     assert!(said.contains("ok       ") && said.contains("  2 no "), "{said}");
 }
 
@@ -205,7 +208,7 @@ fn mistakes_are_explained() {
         (vec!["--font", "w.woff2", "a.txt"], "web font"),
         (vec!["--font", "a.ttf", "bad.json"], "not valid JSON"),
         (vec!["--font", "a.ttf", "--wrong", "a.txt"], "There is no --wrong"),
-        (vec!["a.txt"], "tofuproof --font"),
+        (vec!["a.txt"], "fontgap --font"),
         (vec!["--font"], "needs a file"),
     ] {
         let (code, said) = d.run(&args);
