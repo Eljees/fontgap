@@ -198,10 +198,10 @@ fn xml(all: &str, only_target: bool) -> Vec<Text> {
         let len;
         if rest.starts_with("<!--") {
             len = rest.find("-->").map_or(rest.len(), |e| e + 3);
-        } else if rest.starts_with("<![CDATA[") {
+        } else if let Some(data) = rest.strip_prefix("<![CDATA[") {
             len = rest.find("]]>").map_or(rest.len(), |e| e + 3);
             if !only_target || target {
-                out.push(text(line, &key, rest[9..].split("]]>").next().unwrap_or("")));
+                out.push(text(line, &key, data.split("]]>").next().unwrap_or("")));
             }
         } else if rest.starts_with('<') {
             len = rest.find('>').map_or(rest.len(), |e| e + 1);
